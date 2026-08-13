@@ -1,4 +1,12 @@
-# 论文格式模板工具
+# 论文格式模板工具 / Thesis Format Template
+
+> **English** — Turn a university's thesis formatting requirements document into a
+> ready-to-use Word template with a full set of named styles. Headings, body text,
+> abstract, references, and every other section each become a Word style — select
+> text and click a style name to apply the format, no manual font/spacing tweaking.
+> See [Quick start](#快速开始) below for usage; the tool is dependency-light
+> (`pip install python-docx`) and ships with three built-in format specs
+> (中国计量大学, 上海交通大学, and a generic template).
 
 把学校给的「论文格式要求文档」转成**带全套命名样式的 Word 模板**——标题、正文、摘要、
 参考文献等各类部分各自存成一个 Word 样式，写完正文后选中文字、点样式名即可一键套用格式，

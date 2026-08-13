@@ -1,0 +1,324 @@
+{
+  "page": {
+    "width_cm": 21.0,
+    "height_cm": 29.7,
+    "margins_cm": { "top": 3.5, "bottom": 4.0, "left": 2.8, "right": 2.8 },
+    "gutter_cm": 0.5,
+    "header_cm": 2.5,
+    "footer_cm": 3.0
+  },
+  "normal": {
+    "east_asia_font": "宋体",
+    "font": "Times New Roman",
+    "size": "小四",
+    "line_spacing": 1.25
+  },
+  "numbering": {
+    "style": "chapter",
+    "depth": 3
+  },
+  "styles": [
+    {
+      "name": "章标题",
+      "type": "paragraph",
+      "based_on": "Normal",
+      "is_heading": true,
+      "outline_level": 0,
+      "number_level": 0,
+      "east_asia_font": "黑体",
+      "font": "Times New Roman",
+      "size": "三号",
+      "align": "center",
+      "space_before_pt": 6,
+      "space_after_pt": 6,
+      "line_spacing": 1.0
+    },
+    {
+      "name": "节标题",
+      "type": "paragraph",
+      "based_on": "Normal",
+      "is_heading": true,
+      "outline_level": 1,
+      "number_level": 1,
+      "east_asia_font": "黑体",
+      "font": "Times New Roman",
+      "size": "四号",
+      "align": "left",
+      "space_before_pt": 6,
+      "space_after_pt": 6,
+      "line_spacing": 1.0
+    },
+    {
+      "name": "条标题",
+      "type": "paragraph",
+      "based_on": "Normal",
+      "is_heading": true,
+      "outline_level": 2,
+      "number_level": 2,
+      "east_asia_font": "黑体",
+      "font": "Times New Roman",
+      "size": "小四",
+      "align": "left",
+      "space_before_pt": 6,
+      "space_after_pt": 6,
+      "line_spacing": 1.0
+    },
+    {
+      "name": "正文",
+      "type": "paragraph",
+      "based_on": "Normal",
+      "east_asia_font": "宋体",
+      "font": "Times New Roman",
+      "size": "小四",
+      "align": "justify",
+      "line_spacing": 1.25,
+      "first_line_indent_chars": 2
+    },
+    {
+      "name": "摘要标题",
+      "type": "paragraph",
+      "based_on": "Normal",
+      "is_heading": true,
+      "outline_level": 0,
+      "east_asia_font": "黑体",
+      "font": "Times New Roman",
+      "size": "三号",
+      "align": "center",
+      "space_before_pt": 0,
+      "space_after_pt": 0,
+      "line_spacing": 1.0
+    },
+    {
+      "name": "摘要正文",
+      "type": "paragraph",
+      "based_on": "Normal",
+      "east_asia_font": "宋体",
+      "font": "Times New Roman",
+      "size": "四号",
+      "align": "justify",
+      "line_spacing": 1.25,
+      "first_line_indent_chars": 2
+    },
+    {
+      "name": "关键词",
+      "type": "paragraph",
+      "based_on": "Normal",
+      "east_asia_font": "宋体",
+      "font": "Times New Roman",
+      "size": "四号",
+      "line_spacing": 1.25
+    },
+    {
+      "name": "英文摘要标题",
+      "type": "paragraph",
+      "based_on": "Normal",
+      "is_heading": true,
+      "outline_level": 0,
+      "east_asia_font": "Times New Roman",
+      "font": "Times New Roman",
+      "size": "三号",
+      "bold": true,
+      "align": "center",
+      "space_before_pt": 0,
+      "space_after_pt": 0,
+      "line_spacing": 1.0
+    },
+    {
+      "name": "英文摘要正文",
+      "type": "paragraph",
+      "based_on": "Normal",
+      "east_asia_font": "Times New Roman",
+      "font": "Times New Roman",
+      "size": "四号",
+      "align": "justify",
+      "line_spacing": 1.25,
+      "first_line_indent_chars": 4
+    },
+    {
+      "name": "图标题",
+      "type": "paragraph",
+      "based_on": "Normal",
+      "east_asia_font": "楷体_GB2312",
+      "font": "Times New Roman",
+      "size": "五号",
+      "align": "center",
+      "space_before_pt": 6,
+      "space_after_pt": 6,
+      "line_spacing": 1.0
+    },
+    {
+      "name": "表标题",
+      "type": "paragraph",
+      "based_on": "Normal",
+      "east_asia_font": "楷体_GB2312",
+      "font": "Times New Roman",
+      "size": "五号",
+      "align": "center",
+      "space_before_pt": 6,
+      "space_after_pt": 6,
+      "line_spacing": 1.0
+    },
+    {
+      "name": "表内文字",
+      "type": "paragraph",
+      "based_on": "Normal",
+      "east_asia_font": "宋体",
+      "font": "Times New Roman",
+      "size": "五号",
+      "line_spacing": 1.0
+    },
+    {
+      "name": "公式",
+      "type": "paragraph",
+      "based_on": "Normal",
+      "east_asia_font": "宋体",
+      "font": "Times New Roman",
+      "size": "五号",
+      "align": "center",
+      "space_before_pt": 6,
+      "space_after_pt": 6,
+      "line_spacing": 1.0,
+      "tab_stops": [
+        { "pos_cm": 7.5, "align": "center" },
+        { "pos_cm": 15.0, "align": "right" }
+      ]
+    },
+    {
+      "name": "公式编号",
+      "type": "character",
+      "east_asia_font": "宋体",
+      "font": "Times New Roman",
+      "size": "五号"
+    },
+    {
+      "name": "引文标注",
+      "type": "character",
+      "east_asia_font": "宋体",
+      "font": "Times New Roman",
+      "size": "小四",
+      "superscript": true
+    },
+    {
+      "name": "目录标题",
+      "type": "paragraph",
+      "based_on": "Normal",
+      "is_heading": true,
+      "outline_level": 0,
+      "east_asia_font": "黑体",
+      "font": "Times New Roman",
+      "size": "三号",
+      "align": "center",
+      "space_before_pt": 6,
+      "space_after_pt": 6,
+      "line_spacing": 1.0
+    },
+    {
+      "name": "目录条目",
+      "type": "paragraph",
+      "based_on": "Normal",
+      "east_asia_font": "宋体",
+      "font": "Times New Roman",
+      "size": "小四",
+      "line_spacing": 1.25
+    },
+    {
+      "name": "参考文献标题",
+      "type": "paragraph",
+      "based_on": "Normal",
+      "is_heading": true,
+      "outline_level": 0,
+      "east_asia_font": "黑体",
+      "font": "Times New Roman",
+      "size": "三号",
+      "align": "center",
+      "space_before_pt": 6,
+      "space_after_pt": 6,
+      "line_spacing": 1.0
+    },
+    {
+      "name": "参考文献内容",
+      "type": "paragraph",
+      "based_on": "Normal",
+      "east_asia_font": "宋体",
+      "font": "Times New Roman",
+      "size": "小四",
+      "line_spacing": 1.25
+    },
+    {
+      "name": "致谢标题",
+      "type": "paragraph",
+      "based_on": "Normal",
+      "is_heading": true,
+      "outline_level": 0,
+      "east_asia_font": "黑体",
+      "font": "Times New Roman",
+      "size": "三号",
+      "align": "center",
+      "space_before_pt": 6,
+      "space_after_pt": 6,
+      "line_spacing": 1.0
+    },
+    {
+      "name": "致谢正文",
+      "type": "paragraph",
+      "based_on": "Normal",
+      "east_asia_font": "宋体",
+      "font": "Times New Roman",
+      "size": "小四",
+      "align": "justify",
+      "line_spacing": 1.25,
+      "first_line_indent_chars": 2
+    },
+    {
+      "name": "学术成果标题",
+      "type": "paragraph",
+      "based_on": "Normal",
+      "is_heading": true,
+      "outline_level": 0,
+      "east_asia_font": "黑体",
+      "font": "Times New Roman",
+      "size": "三号",
+      "align": "center",
+      "space_before_pt": 6,
+      "space_after_pt": 6,
+      "line_spacing": 1.0
+    },
+    {
+      "name": "附录标题",
+      "type": "paragraph",
+      "based_on": "Normal",
+      "is_heading": true,
+      "outline_level": 0,
+      "east_asia_font": "黑体",
+      "font": "Times New Roman",
+      "size": "三号",
+      "align": "center",
+      "space_before_pt": 6,
+      "space_after_pt": 6,
+      "line_spacing": 1.0
+    },
+    {
+      "name": "脚注文字",
+      "type": "paragraph",
+      "based_on": "Normal",
+      "east_asia_font": "宋体",
+      "font": "Times New Roman",
+      "size": "小五",
+      "line_spacing": 1.0
+    },
+    {
+      "name": "页眉",
+      "type": "character",
+      "east_asia_font": "宋体",
+      "font": "Times New Roman",
+      "size": "小五"
+    },
+    {
+      "name": "页码",
+      "type": "character",
+      "east_asia_font": "宋体",
+      "font": "Times New Roman",
+      "size": "小五"
+    }
+  ]
+}

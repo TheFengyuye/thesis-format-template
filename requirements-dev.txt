@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest>=7.0
+# GUI 版（gui.py）与打包所需
+customtkinter>=5.2
+Pillow>=10.0

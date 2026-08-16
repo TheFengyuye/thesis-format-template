@@ -21,28 +21,66 @@
 ## 目录结构
 
 ```
-├── run.py                 # 交互式入口：菜单选号 / 按名称 / --spec 自定义
+├── gui.py                 # 图形界面版（customtkinter，主入口）
+├── md_editor.py           # 写作编辑：Markdown 解析/预览渲染/样式标记/导出 docx
+├── extractor.py           # 规则提取引擎：要求文档文本 → 格式规范 JSON
+├── run.py                 # 命令行入口：菜单选号 / 按名称 / --spec / --validate
 ├── make_template.py       # 生成引擎：格式规范 JSON → 带命名样式的 .docx
 ├── schools/               # 各学校格式规范（每个学校一个 JSON，放进去自动进菜单）
 │   ├── 中国计量大学.json
 │   ├── 上海交通大学.json
 │   └── 通用模板.json
+├── tests/                 # 冒烟测试（pytest）：引擎/提取器/编辑器/生成全链路
+├── conftest.py            # pytest 根配置
+├── requirements.txt       # 运行时依赖（python-docx + pypdf）
+├── requirements-dev.txt   # 开发/打包依赖（pytest + customtkinter + Pillow）
+├── build.bat / build_exe.py   # 打包成单文件 exe（PyInstaller，产物在 dist/）
+├── make_icon.py           # 生成应用图标 assets/icon.ico
+├── assets/                # 图标等静态资源
 ├── .claude/skills/thesis-format/SKILL.md   # Claude skill：读要求文档→提取→生成
 └── README.md
 ```
 
 ## 快速开始
 
-### 方式一：交互式命令（推荐）
+### 方式零：Windows 免安装版（exe，图形界面，推荐）
+
+双击 `论文格式工具.exe`，左侧导航分五步：
+
+1. **① 导入要求文件** —— 导入学校发的论文格式要求文档（`.docx / .pdf / .txt`）；
+2. **② 规范确认** —— 自动提取出格式规范 JSON（字体、字号、行距、缩进、页边距、
+   标题层级等），可直接在界面里修改确认，也可「保存为学校规范」留作以后用；
+3. **③ 输出设置** —— 文件名与保存位置；
+4. **④ 写作编辑** —— **直接在软件里写论文**：支持 Markdown 语法，分栏实时预览；
+   **选中文字点上方样式按钮即套用格式**（格式刷，可多选段落批量套用，如选中几段
+   参考文献再点「参考文献」）；写完后「导出 Word」即生成套用命名样式的 .docx；
+5. **⑤ 生成结果** —— 显示样式清单，一键打开所在文件夹。
+
+界面采用「纸·墨·竹」主题（米白纸底、墨色文字、竹绿强调，明暗主题可切换），
+设计语言借鉴开源便签应用[花笺](https://github.com/Achilng/floral-notepaper)。
+
+> 提取是**规则引擎尽力而为**：常见句式（「正文：宋体小四，1.5 倍行距，首行缩进
+> 2 字符」）都能识别；写法特殊的条款请对照原文在 ② 里补一下。扫描件 PDF 请先
+> 转成文字版。没有要求文件时，也可直接选「用内置学校」（中国计量大学、上海交通
+> 大学、通用模板）一键生成。
+
+- 三所学校已内置；想加自己的学校，在 **exe 同目录**建一个 `schools/` 文件夹，
+  把 `<学校名>.json` 放进去即可（自动覆盖/扩充内置列表）。
+- 界面右上角可切换深色/浅色主题。
+- 自己构建 exe（需要 Python + PyInstaller）：双击 `build.bat`，产物在 `dist\论文格式工具.exe`。
+
+### 方式一：命令行（推荐）
 
 ```bash
 python run.py                    # 列出学校菜单，选号生成
 python run.py 中国计量大学        # 直接按名称生成
 python run.py 上海交通大学 我的论文.docx  # 指定输出文件名
 python run.py --spec schools/通用模板.json  # 用自定义规范
+python run.py --validate schools/xxx.json   # 只校验规范，不生成
 ```
 
-依赖：`pip install python-docx`
+依赖：`pip install -r requirements.txt`（python-docx + pypdf；图形界面版另需
+`pip install customtkinter`）。
 
 ### 方式二：用 Claude skill
 
@@ -84,6 +122,9 @@ Claude 会读取文档、提取各部分的格式，把规范写进 `schools/<�
     "size": "小四", "line_spacing": 1.25
   },
   "numbering": { "style": "chapter", "depth": 3 },   // 第一章 / 1.1 / 1.1.1
+  "header": { "text": "××××大学学位论文", "style": "页眉", "align": "center" },  // 可选
+  "footer": { "page_number": true, "style": "页码", "align": "center" },         // 可选
+  "toc": { "title": "目  录", "levels": "1-3" },                                 // 可选
   "styles": [                        // 每条一种格式
     {
       "name": "正文", "type": "paragraph", "based_on": "Normal",
@@ -115,6 +156,14 @@ Claude 会读取文档、提取各部分的格式，把规范写进 `schools/<�
 | `superscript` / `subscript` | 上标 / 下标（引文标注、化学式下标） |
 | `tab_stops` | 制表位数组，如 `[{"pos_cm":7.5,"align":"center"}]` |
 
+顶层可选字段：
+
+| 字段 | 说明 |
+|---|---|
+| `header` | 页眉内容：`text` 页眉文字、`style` 字符样式名（如「页眉」）、`align` 对齐 |
+| `footer` | 页脚内容：`page_number` 是否插入页码域、`text` 页码前的前缀文字、`style`、`align` |
+| `toc` | 预置目录域：`title` 目录标题文字、`title_style` 标题样式名（缺省 Normal）、`levels` 大纲级别范围（默认 `"1-3"`）。生成后 Word 打开会自动更新域，也可右键目录段落手动「更新域」 |
+
 `numbering.style`：
 - `chapter`（第一章/1.1/1.1.1）· `decimal`（1/1.1/1.1.1）·
 - `decimal_dot`（1. /1.1/1.1.1）· `chinese`（第一章/1.1/1.1.1）· `none`（不编号）
@@ -133,14 +182,30 @@ Claude 会读取文档、提取各部分的格式，把规范写进 `schools/<�
 
 - **样式命名**：所有样式用 ASCII styleId + 中文显示名，符合 OOXML 规范。
 - **精简预置格式**：生成后自动清空 python-docx 默认塞入的 160+ 预置样式、
-  latentStyles 和主题字体默认值，样式库里只留 Normal + 必需项 + 论文样式。
-- **清理悬空引用**：避免 Word 打开时报「无法读取内容」。
+  latentStyles、主题字体默认值和默认编号定义，样式库里只留 Normal + 必需项
+  + 论文样式，编号只留被标题样式实际引用的那一组。
+- **清理悬空引用**：样式裁剪时同步清理 basedOn / link / next 指向已删样式的
+  引用，避免 Word 打开时报「无法读取内容」。
+- **页眉 / 页脚 / 目录**：spec 里写 `header` / `footer` / `toc` 字段时，引擎自动
+  写入页眉文字、居中页码域（PAGE 域）和 TOC 目录域，并置 `updateFields` 让
+  Word 打开时自动更新域。
+
+## 开发 / 测试
+
+冒烟测试覆盖：全部内置学校规范生成后可重开、样式齐全、无悬空引用、编号
+裁剪正确、行距/字号/缩进换算、同进程连续生成不冲突：
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest tests/ -q
+```
 
 ## 局限与后续可扩展
 
-- 目前生成的是**样式模板**（.docx），不含封面、题名页、页眉页脚的实际内容占位；
+- 目前生成的是**样式模板**（.docx），不含封面、题名页的实际内容占位；
   这些可在生成后用 Word 补，或后续扩展引擎加「封面/目录页」占位段落。
 - 页眉页码的「前置部分罗马数字 / 正文阿拉伯数字」需要 Word 分节，属于版面操作，
-  模板里暂不能预置成「点一下就用」。
+  模板里暂不能预置成「点一下就用」；简单的页眉文字 + 统一页码可由 `header` /
+  `footer` 字段预置。
 - 暂未内置「依据已有 Word 批量套用」——若已有写完的正文，可用 Word 打开后整体
   应用样式，或后续加一个「批量替换样式」脚本。
